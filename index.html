@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP-SWWS · Multi-phase soil-water wettability simulation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<body>
+<aside>
+<div class="brand"><svg width="37" height="40" viewBox="0 0 40 44" fill="none"><path d="M20 2C15 11 4 19 4 28a16 16 0 1 0 32 0C36 19 25 11 20 2Z" fill="#69d8ca"/><path d="M5 27q8-6 15 0t15 0M8 34q6-5 12 0t12 0" stroke="#122f39" stroke-width="3"/></svg>MP-SWWS</div>
+<div class="sub">Multi-phase soil-water wettability simulation</div>
+<nav id="nav" aria-label="Examples"></nav>
+<a href="demo.html" target="_blank">Offline comparison gallery ↗</a>
+</aside>
+<main>
+<details id="guide" open>
+<summary>MP-SWWS · Numerical model and example guide</summary>
+<div class="guide-columns">
+<section>
+<h2>How the model works</h2>
+<p>MP-SWWS uses the two-dimensional lattice Boltzmann method (D2Q9). At each step, the BGK collision rule relaxes nine populations per component toward local equilibrium. Eight move to neighboring cells and one stays in place.</p>
+<p>In 05, 06 and 08, the interaction law uses a Shan–Chen or equation-of-state pseudopotential to separate dense and dilute phases. In 07 and 09–12, repulsion separates water and gas. Wall affinity controls wetting. Contact-angle targets come from simulated droplets on a flat wall.</p>
+</section>
+<section>
+<h2>Explore the 12 examples</h2>
+<dl>
+<dt><a href="#channel">01–04 · Single phase</a></dt>
+<dd>Study channel and cavity flow, then follow fluid around a cylinder and through saturated soil.</dd>
+<dt><a href="#phase">05–08 · Multiphase</a></dt>
+<dd>Watch phases separate, compare free and wall-bound droplets, then add grains.</dd>
+<dt><a href="#soil">09–10 · Soil experiments</a></dt>
+<dd>Vary grain wettability, packing and gravity to see how the water front advances.</dd>
+<dt><a href="#finger">11–12 · AMCE 2016</a></dt>
+<dd>Explore preferential flow and two-phase displacement on the same grain matrix. Compare each run with its original animation.</dd>
+</dl>
+</section>
+</div>
+</details>
+<header><span id="crumb"></span><span class="pill" id="health">Loading examples</span></header>
+<h1 id="title">Simulation lab</h1><p id="desc"></p>
+<div id="tabs" hidden><button id="calc" class="active">Simulation</button><button id="archive">2016 animation</button></div>
+<section id="workspace">
+<div class="panel">
+<div class="row toolbar"><strong id="field">Loading fields…</strong><span id="source" aria-live="polite"></span></div>
+<div class="stage" id="stage"><canvas id="canvas" aria-label="Simulated field"></canvas><video playsinline controls loop hidden id="movie"></video></div>
+<div class="legend" id="legend"></div>
+<div id="controls"><small id="scaleNote" hidden>Some values exceed the display scale. Metrics use full precision.</small>
+<div class="row playbar"><button id="play" aria-label="Play or pause">▶ Play</button><button id="back" title="Previous frame" aria-label="Previous frame">‹</button><input id="slider" type="range" aria-label="Lattice step" min="0" max="1" value="0"><button id="next" title="Next frame" aria-label="Next frame">›</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="row"><small id="stamp"></small><label id="zoomlabel" hidden><input type="checkbox" id="zoom"> Front detail</label><label><input type="checkbox" id="loop" checked> Loop</label></div>
+</div>
+<div id="jumps" hidden></div>
+<div id="metrics"></div>
+</div>
+<div class="panel settings">
+<div id="history" hidden><h2 id="slide"></h2><p id="caption"></p><p>Original presentation media. Playback time is video time. Parameters and measured fields apply only to the simulation tab.</p></div>
+<form id="form"><div class="row"><h2>Parameters</h2><button type="button" id="reset">Reset</button></div>
+<div id="fields"></div><label class="autoplay" hidden><input type="checkbox" id="autoplay" checked> Play after run</label><button id="run">Replay simulation</button>
+<button type="button" id="cancel" hidden>Stop calculation</button>
+<progress hidden id="progress"></progress>
+<p id="hint"></p>
+</form>
+</div>
+</section>
+<p id="message" role="status"></p>
+<details id="details"><summary>Displayed run and numerical diagnostics</summary>
+<button id="download">Save metrics · JSON</button><pre id="info"></pre></details>
+<footer>D2Q9 lattice Boltzmann method &nbsp; · &nbsp; Lattice units &nbsp; · &nbsp; Simulation-derived values</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
